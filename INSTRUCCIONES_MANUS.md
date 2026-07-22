@@ -54,10 +54,10 @@ las cosas a rellenar. Pídele a Manus:
 > con el nombre, el WhatsApp, la ruta asignada y las 7 respuestas en claro.
 > Guarda también el lead. Devuelve 200.
 
-Y en ese mismo archivo, dile a Manus que ponga estos valores dentro de `CFG`:
-- `PAGO_CVBOOST`: el enlace de pago de CV Boost (cuando lo tengas).
-- `WHATSAPP`: tu número con indicativo, sin `+` ni espacios. Ej: `34600112233`.
-- `CALENDLY_URL` y `QUIZ_ENDPOINT` ya están puestos; no hay que tocarlos.
+Los valores del bloque `CFG` ya están puestos: tu WhatsApp (`34652343346`),
+Calendly y el endpoint. **CV Boost se cobra por transferencia**, así que la
+Ruta C no usa enlace de pago: manda a la persona a escribirte por WhatsApp y
+tú le pasas los datos. No hay nada que rellenar ahí.
 
 ---
 
@@ -82,18 +82,30 @@ Y en ese mismo archivo, dile a Manus que ponga estos valores dentro de `CFG`:
 
 ---
 
-## 6. La imagen para compartir (opcional pero recomendable)
+## 6. Las fotos de Vanessa
 
-Cuando alguien pega el enlace en WhatsApp o Instagram, se ve una imagen.
-Ahora apunta a `https://dravanessaprieto.com/og.jpg`, que todavía no existe.
+En `index.html` los dos huecos de foto de Vanessa ya son imágenes de verdad.
+Solo hay que subir los dos archivos con **este nombre exacto**, dentro de una
+carpeta `img/`:
 
-> Sube una imagen de 1200×630 px llamada `og.jpg` a la raíz del sitio.
+- `img/vanessa-hero.jpg` → la de arriba del todo (vertical, ideal 1000×1250 px).
+- `img/vanessa-quien-soy.jpg` → la del bloque oscuro "Yo estuve ahí"
+  (vertical, ideal 900×1200 px). Al ir sobre fondo oscuro, la del vestido
+  naranja queda muy bien aquí.
+
+> Manus: crea la carpeta `img/` y sube ahí las dos fotos con esos nombres.
+
+**Para compartir en WhatsApp/Instagram:** sube también una imagen de
+1200×630 px llamada `og.jpg` en la raíz del sitio.
 
 ---
 
 ## Lo que queda pendiente (no bloquea el lanzamiento del resto)
 
-- Las 5 fotos marcadas con corchetes en `index.html` (ver punto 8 del README).
+- Las 3 fotos de los testimonios (Laura, María Camila, Isa) — solo con
+  permiso escrito. Si falta alguna, se quita el círculo y el testimonio
+  sigue funcionando.
+- Los videos tuyos: si quieres, van en el hueco de vídeo del testimonio
+  (sección "Quién ya salió"). Pásame el archivo o el enlace y lo coloco.
 - Páginas de privacidad y aviso legal (`privacidad.html`, `aviso-legal.html`).
-- El enlace de pago de CV Boost.
 - Confirmar permisos de imagen de las tres clientas de los testimonios.

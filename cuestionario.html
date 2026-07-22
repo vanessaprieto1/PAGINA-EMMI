@@ -138,10 +138,8 @@ var CFG = {
   QUIZ_ENDPOINT: '/api/cuestionario',
   /* Calendly (único sitio de toda la web donde aparece) */
   CALENDLY_URL: 'https://calendly.com/vanessa-prieto-md',
-  /* Enlace de pago de CV Boost — PENDIENTE (punto 12 del README) */
-  PAGO_CVBOOST: '#',
-  /* WhatsApp de Vanessa con indicativo, sin +, sin espacios. Ej: 34600112233 */
-  WHATSAPP: ''
+  /* WhatsApp de Vanessa con indicativo, sin +, sin espacios. */
+  WHATSAPP: '34652343346'
 };
 
 /* ============================================================
@@ -328,8 +326,11 @@ function mostrarResultado(ruta){
   }
   else if(ruta==='C'){
     eyebrow.textContent='Tu caso · EMMI CV Boost';
-    var extra = (R.p3==='urgente')
-      ? '<p class="tinta">Como tienes una fecha encima, si te falta afinar algo escríbeme por WhatsApp y lo vemos: '+waLink('Hola Vanessa, vengo del cuestionario (CV Boost, tengo fecha).')+'</p>'
+    var msg = (R.p3==='urgente')
+      ? 'Hola Vanessa, vengo del cuestionario. Quiero CV Boost y tengo una fecha encima.'
+      : 'Hola Vanessa, vengo del cuestionario. Quiero CV Boost.';
+    var urg = (R.p3==='urgente')
+      ? '<p class="tinta">Como tienes una fecha encima, escríbeme y lo movemos ya.</p>'
       : '';
     cuerpo.innerHTML =
       '<h2>'+nombre+', lo tuyo se resuelve en <em>CV Boost</em>.</h2>'+
@@ -342,8 +343,9 @@ function mostrarResultado(ruta){
         '<li>Carta de presentación y checklist de colegiación</li>'+
         '<li>LinkedIn rehecho y sesión de entrega</li>'+
       '</ul></div>'+
-      '<a href="'+CFG.PAGO_CVBOOST+'" class="btn">Quiero CV Boost</a>'+
-      extra;
+      urg+
+      '<a href="'+waHref(msg)+'" target="_blank" rel="noopener" class="btn">Escríbeme y empezamos</a>'+
+      '<p class="mini">Te contesto yo por WhatsApp y te paso los datos para la transferencia.</p>';
   }
   else if(ruta==='D'){
     eyebrow.textContent='Tu caso · Primero lo primero';
@@ -365,10 +367,8 @@ function mostrarResultado(ruta){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function waLink(texto){
-  if(!CFG.WHATSAPP) return '<b>(WhatsApp pendiente de configurar)</b>';
-  return '<a href="https://wa.me/'+CFG.WHATSAPP+'?text='+encodeURIComponent(texto)+
-    '" target="_blank" rel="noopener" style="color:var(--conac);text-decoration:underline">escríbeme aquí</a>';
+function waHref(texto){
+  return 'https://wa.me/'+CFG.WHATSAPP+'?text='+encodeURIComponent(texto);
 }
 
 /* Calendly incrustado — se carga SOLO en la Ruta A, cuando hace falta */
