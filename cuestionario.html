@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuéntame tu caso — Dra. Vanessa Prieto</title>
+<meta name="description" content="Unas preguntas cortas para saber si te puedo ayudar y cómo. Si no te puedo ayudar, también te lo digo.">
+<link rel="canonical" href="https://dravanessaprieto.com/cuestionario.html">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Ephesis&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F0E9DB; --marfil:#FAF6EE; --arena:#E4D7C2; --camello:#C6A876;
+  --conac:#9C5B32; --cuero:#6E4A2E; --oro:#B69256;
+  --espresso:#33261B; --espresso2:#2A1D14; --tinta:#8A6A4A; --borde:#E0D3BC;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--espresso);font-family:'Jost',system-ui,sans-serif;
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+section{padding:40px 0 72px}
+
+.filete{display:flex;height:2px;width:110px;margin-bottom:20px}
+.filete i{display:block}
+.filete .a{width:30%;background:var(--conac)}
+.filete .b{flex:1;background:var(--espresso)}
+
+h1,h2,h3{font-family:'Cormorant',Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.01em}
+h1{font-size:34px} h2{font-size:30px} h3{font-size:22px}
+em{font-style:italic;color:var(--cuero)}
+.eyebrow{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--tinta);margin-bottom:14px}
+p{margin-top:15px;max-width:56ch}
+.tinta{color:var(--tinta)}
+
+nav{background:var(--papel);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:60}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px}
+.mark{font-family:'Tenor Sans',sans-serif;font-size:17px;letter-spacing:.24em;text-indent:.24em;
+  color:var(--espresso);text-decoration:none}
+.volver{font-family:'Jost',sans-serif;font-size:13px;color:var(--tinta);text-decoration:none}
+.volver:hover{color:var(--conac)}
+
+a.btn,button.btn{display:inline-block;font-family:'Jost',sans-serif;font-weight:500;font-size:13px;
+  letter-spacing:.13em;text-transform:uppercase;background:var(--conac);color:var(--papel);
+  border:none;border-radius:2px;padding:15px 26px;text-decoration:none;cursor:pointer;
+  transition:background .2s;margin-top:26px}
+a.btn:hover,button.btn:hover{background:var(--cuero)}
+a.btn:disabled,button.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--tinta);border:1px solid var(--borde);
+  font-size:11px;padding:11px 18px}
+.btn.ghost:hover{background:transparent;color:var(--conac);border-color:var(--camello)}
+
+/* progreso */
+.barra{height:3px;background:var(--borde);border-radius:2px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--conac);width:0;transition:width .35s}
+.paso-num{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--tinta);margin-bottom:8px}
+
+/* preguntas */
+.q{font-family:'Cormorant',serif;font-size:27px;font-weight:500;line-height:1.12;margin-top:22px}
+.opts{display:grid;gap:9px;margin-top:22px}
+.opt{background:var(--marfil);border:1px solid var(--borde);border-radius:3px;padding:16px 17px;
+  font-family:'Jost',sans-serif;font-size:15.5px;color:var(--espresso);text-align:left;cursor:pointer;
+  transition:border-color .2s,background .2s;width:100%;line-height:1.4}
+.opt:hover{border-color:var(--camello)}
+.opt[aria-pressed="true"]{border-color:var(--conac);background:#F6EDE4}
+.opt:focus-visible{outline:2px solid var(--conac);outline-offset:2px}
+
+/* datos */
+.campos{display:grid;gap:10px;margin-top:22px;max-width:440px}
+.campos label{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--tinta);margin-bottom:-4px}
+.campos input{font-family:'Jost',sans-serif;font-size:16px;color:var(--espresso);
+  background:var(--marfil);border:1px solid var(--borde);border-radius:2px;padding:14px 15px;width:100%}
+.campos input:focus{outline:none;border-color:var(--conac)}
+.campos input::placeholder{color:var(--tinta)}
+.err{font-size:13px;color:var(--conac);min-height:18px;margin-top:2px}
+.mini{font-size:13px;color:var(--tinta);line-height:1.5;margin-top:10px;max-width:44ch}
+
+.atras{background:none;border:none;font-family:'Jost',sans-serif;font-size:13px;color:var(--tinta);
+  cursor:pointer;margin-top:26px;padding:6px 0}
+.atras:hover{color:var(--conac)}
+
+/* resultado */
+.res{display:none}
+.res.on{display:block}
+.tarjeta{background:var(--marfil);border:1px solid var(--borde);border-radius:4px;padding:26px 22px;margin-top:22px}
+.tarjeta h3{margin-bottom:4px}
+.tarjeta ul{list-style:none;margin-top:14px}
+.tarjeta li{position:relative;padding-left:16px;margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--tinta)}
+.tarjeta li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:1px;background:var(--conac)}
+.cal{margin-top:24px}
+.oculto{display:none}
+
+@media(min-width:620px){ h1{font-size:44px} h2{font-size:38px} .q{font-size:32px} }
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="index.html" class="mark">EMMI</a>
+  <a href="index.html" class="volver">← Volver</a>
+</div></nav>
+
+<section>
+  <div class="wrap">
+
+    <!-- PREGUNTAS -->
+    <div id="quiz">
+      <div class="filete"><i class="a"></i><i class="b"></i></div>
+      <div class="paso-num" id="pasoNum">Pregunta 1 de 7</div>
+      <div class="barra"><i id="barra"></i></div>
+      <div id="lienzoQ"></div>
+    </div>
+
+    <!-- RESULTADO -->
+    <div class="res" id="res">
+      <div class="filete"><i class="a"></i><i class="b"></i></div>
+      <div class="eyebrow" id="resEyebrow">Tu caso</div>
+      <div id="resCuerpo"></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+/* ============================================================
+   CONFIGURACIÓN — lo que Manus tiene que rellenar
+   ============================================================ */
+var CFG = {
+  /* Endpoint del backend que ya existe en Manus. Debe guardar el lead y
+     mandarte a TI un correo con nombre, WhatsApp, ruta y las 7 respuestas. */
+  QUIZ_ENDPOINT: '/api/cuestionario',
+  /* Calendly (único sitio de toda la web donde aparece) */
+  CALENDLY_URL: 'https://calendly.com/vanessa-prieto-md',
+  /* Enlace de pago de CV Boost — PENDIENTE (punto 12 del README) */
+  PAGO_CVBOOST: '#',
+  /* WhatsApp de Vanessa con indicativo, sin +, sin espacios. Ej: 34600112233 */
+  WHATSAPP: ''
+};
+
+/* ============================================================
+   LAS 7 PREGUNTAS
+   ============================================================ */
+var PREGUNTAS = [
+  { k:'p1', q:'¿Dónde estás ahora?', opts:[
+    {v:'pais',   t:'En mi país'},
+    {v:'europa', t:'En Europa, fuera de España'},
+    {v:'espana', t:'Ya en España'}
+  ]},
+  { k:'p2', q:'¿Tu título está homologado?', opts:[
+    {v:'homologado', t:'Sí, con resolución en mano'},
+    {v:'tramite',    t:'En trámite'},
+    {v:'no',         t:'Todavía no'}
+  ]},
+  { k:'p3', q:'¿Para cuándo necesitas estar trabajando?', opts:[
+    {v:'urgente',  t:'Urgente, tengo una fecha'},
+    {v:'esteano',  t:'Este año'},
+    {v:'nose',     t:'No lo sé'}
+  ]},
+  { k:'p4', q:'¿Qué has hecho hasta ahora?', opts:[
+    {v:'nada',        t:'Nada, no sé por dónde empezar'},
+    {v:'hojas',       t:'Mando hojas de vida y no me responden'},
+    {v:'entrevistas', t:'Consigo entrevistas pero no cierro'},
+    {v:'pague',       t:'Le pagué a alguien y no funcionó'}
+  ]},
+  { k:'p5', q:'¿Quién toma la decisión de invertir?', opts:[
+    {v:'solo',   t:'Solo yo'},
+    {v:'pareja', t:'Yo y mi pareja'},
+    {v:'familia',t:'Mi familia'},
+    {v:'nadie',  t:'No lo he hablado con nadie'}
+  ]},
+  { k:'p6', q:'Si trabajáramos juntos, ¿cómo lo resolverías?', opts:[
+    {v:'completo', t:'Puedo pagarlo completo o en dos partes'},
+    {v:'cupo',     t:'Puedo separar el cupo y completar después'},
+    {v:'bajo',     t:'Necesito algo por debajo de mil'},
+    {v:'nopuede',  t:'Ahora mismo no puedo invertir'}
+  ]}
+];
+
+var R = {};          /* respuestas */
+var paso = 0;        /* 0..5 preguntas de clic, 6 = datos */
+var lienzo = document.getElementById('lienzoQ');
+
+function progreso(){
+  document.getElementById('pasoNum').textContent = 'Pregunta '+(paso+1)+' de 7';
+  document.getElementById('barra').style.width = ((paso)/7*100)+'%';
+}
+
+function pintarPregunta(){
+  progreso();
+  var P = PREGUNTAS[paso];
+  var html = '<div class="q">'+P.q+'</div><div class="opts">';
+  P.opts.forEach(function(o){
+    var sel = R[P.k]===o.v ? 'true':'false';
+    html += '<button class="opt" data-v="'+o.v+'" aria-pressed="'+sel+'">'+o.t+'</button>';
+  });
+  html += '</div>';
+  if(paso>0) html += '<button class="atras" id="atras">← Atrás</button>';
+  lienzo.innerHTML = html;
+  Array.prototype.forEach.call(lienzo.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      R[P.k] = b.getAttribute('data-v');
+      paso++;
+      if(paso < PREGUNTAS.length) pintarPregunta();
+      else pintarDatos();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+  var at = document.getElementById('atras');
+  if(at) at.addEventListener('click',function(){ paso--; pintarPregunta(); });
+}
+
+function pintarDatos(){
+  document.getElementById('pasoNum').textContent = 'Pregunta 7 de 7';
+  document.getElementById('barra').style.width = (6/7*100)+'%';
+  lienzo.innerHTML =
+    '<div class="q">Por último, ¿cómo te contacto?</div>'+
+    '<div class="campos">'+
+      '<label for="nombre">Tu nombre</label>'+
+      '<input type="text" id="nombre" autocomplete="name" placeholder="Nombre y apellido">'+
+      '<label for="wa">WhatsApp con indicativo</label>'+
+      '<input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="Ej: +57 300 123 4567">'+
+      '<label for="email">Tu correo</label>'+
+      '<input type="email" id="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com">'+
+      '<div class="err" id="err"></div>'+
+      '<button class="btn" id="enviar">Ver mi caso</button>'+
+      '<p class="mini">Con esto sé si te puedo ayudar y cómo. No comparto tus datos con nadie.</p>'+
+    '</div>'+
+    '<button class="atras" id="atras">← Atrás</button>';
+  document.getElementById('atras').addEventListener('click',function(){
+    paso = PREGUNTAS.length-1; pintarPregunta();
+  });
+  document.getElementById('enviar').addEventListener('click', enviar);
+}
+
+var reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function enviar(){
+  var nombre = document.getElementById('nombre').value.trim();
+  var wa     = document.getElementById('wa').value.trim();
+  var email  = document.getElementById('email').value.trim();
+  var err    = document.getElementById('err');
+  if(!nombre){ err.textContent='Escribe tu nombre.'; return; }
+  if(wa.replace(/[^\d]/g,'').length < 8){ err.textContent='Escribe tu WhatsApp con indicativo.'; return; }
+  if(!reEmail.test(email)){ err.textContent='Revisa el correo, no parece válido.'; return; }
+  R.nombre=nombre; R.whatsapp=wa; R.email=email;
+
+  var ruta = calcularRuta(R);
+  R.ruta = ruta;
+
+  var btn=document.getElementById('enviar'); btn.disabled=true; err.textContent='Un momento…';
+
+  /* Manda a Vanessa el lead + las 7 respuestas + la ruta.
+     El resultado se muestra igual aunque el correo tarde. */
+  try{
+    fetch(CFG.QUIZ_ENDPOINT,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(R)
+    }).catch(function(){});
+  }catch(e){}
+
+  mostrarResultado(ruta);
+}
+
+/* ============================================================
+   LAS 5 RUTAS
+   Se evalúa la P6 primero. La primera condición que se cumple, gana.
+   Nunca se muestran dos programas a la vez.
+   ------------------------------------------------------------
+   TABLA (Vanessa: si quieres cambiar alguna casilla, dímelo en
+   palabras y yo la cambio; no toques el código):
+
+   E · No puede invertir (P6)                → no se vende nada, lista
+   D · Sin homologación en mano (P2≠resuelta) → lista / primero homologar
+   C · Homologado + presupuesto bajo (P6)     → CV Boost (compra directa)
+        · si además P3 urgente → añade línea de WhatsApp
+   A · Homologado + puede pagar + decide él/pareja → EMMI Ready + Calendly
+   B · Homologado + puede pagar + decide familia/nadie → mandar documento
+        (SIN Calendly; enlace discreto para agendar igualmente)
+   ============================================================ */
+function calcularRuta(r){
+  if(r.p6==='nopuede') return 'E';
+  if(r.p2!=='homologado') return 'D';           /* trámite o sin homologar: nada que posicionar aún */
+  if(r.p6==='bajo') return 'C';
+  return (r.p5==='solo'||r.p5==='pareja') ? 'A' : 'B';
+}
+
+function mostrarResultado(ruta){
+  document.getElementById('quiz').style.display='none';
+  var res = document.getElementById('res');
+  res.classList.add('on');
+  document.getElementById('barra').style.width='100%';
+  var cuerpo = document.getElementById('resCuerpo');
+  var eyebrow = document.getElementById('resEyebrow');
+  var nombre = R.nombre.split(' ')[0];
+
+  if(ruta==='A'){
+    eyebrow.textContent='Tu caso · EMMI Ready';
+    cuerpo.innerHTML =
+      '<h2>'+nombre+', lo tuyo es <em>Ready</em>.</h2>'+
+      '<p>Ya tienes la homologación y puedes decidir. Lo que te falta es que te llamen, '+
+      'y eso es exactamente lo que resuelve el acompañamiento de sesenta días.</p>'+
+      '<p class="tinta">Los otros no te los explico porque en tu caso no te aportan. '+
+      'Agenda una llamada conmigo aquí abajo y vemos tu caso en concreto.</p>'+
+      '<div class="cal" id="cal"></div>';
+    cargarCalendly();
+  }
+  else if(ruta==='B'){
+    eyebrow.textContent='Tu caso · Antes de agendar';
+    cuerpo.innerHTML =
+      '<h2>'+nombre+', falta que esté quien decide.</h2>'+
+      '<p>Me dices que la decisión no depende solo de ti. Cuando el que paga no está '+
+      'en la conversación, la llamada se cae después. Te mando ahora un documento para '+
+      'que lo lea quien decide, y cuando lo hayan leído agendamos los tres.</p>'+
+      '<a href="#" class="btn" id="docbtn">Mándame el documento</a>'+
+      '<p class="mini" id="docmsg"></p>'+
+      '<p class="mini" style="margin-top:20px">¿Prefieres agendar igualmente? '+
+      '<a href="'+CFG.CALENDLY_URL+'" target="_blank" rel="noopener" style="color:var(--tinta);text-decoration:underline">Puedes hacerlo aquí</a>.</p>';
+    document.getElementById('docbtn').addEventListener('click',function(e){
+      e.preventDefault();
+      document.getElementById('docmsg').innerHTML='Listo. Te lo mando a <b>'+R.email+'</b> para que se lo reenvíes a quien decide.';
+    });
+  }
+  else if(ruta==='C'){
+    eyebrow.textContent='Tu caso · EMMI CV Boost';
+    var extra = (R.p3==='urgente')
+      ? '<p class="tinta">Como tienes una fecha encima, si te falta afinar algo escríbeme por WhatsApp y lo vemos: '+waLink('Hola Vanessa, vengo del cuestionario (CV Boost, tengo fecha).')+'</p>'
+      : '';
+    cuerpo.innerHTML =
+      '<h2>'+nombre+', lo tuyo se resuelve en <em>CV Boost</em>.</h2>'+
+      '<p>Ya tienes la homologación y lo que falla es cómo te presentas. Eso no necesita '+
+      'sesenta días: se arregla en tres sesiones para que dejen de descartarte antes de leerte.</p>'+
+      '<div class="tarjeta"><h3>Incluye</h3><ul>'+
+        '<li>Sesión de extracción: te saco los datos que no sabes que valen</li>'+
+        '<li>Hoja de vida maestra en formato que pasa el filtro</li>'+
+        '<li>Dos o tres versiones, una por tipo de centro</li>'+
+        '<li>Carta de presentación y checklist de colegiación</li>'+
+        '<li>LinkedIn rehecho y sesión de entrega</li>'+
+      '</ul></div>'+
+      '<a href="'+CFG.PAGO_CVBOOST+'" class="btn">Quiero CV Boost</a>'+
+      extra;
+  }
+  else if(ruta==='D'){
+    eyebrow.textContent='Tu caso · Primero lo primero';
+    cuerpo.innerHTML =
+      '<h2>'+nombre+', todavía no es el momento de venderte nada.</h2>'+
+      '<p>Sin la homologación en mano no hay nada que posicionar todavía: primero se ordena '+
+      'la parte legal y el calendario. Forzarlo ahora sería gastar dinero antes de tiempo.</p>'+
+      '<p class="tinta">Te dejo en mi lista y te voy mandando el contenido que te sirve en esta etapa. '+
+      'Cuando tengas la resolución, retomamos.</p>';
+  }
+  else { /* E */
+    eyebrow.textContent='Tu caso · Con sinceridad';
+    cuerpo.innerHTML =
+      '<h2>'+nombre+', hoy no te voy a vender nada.</h2>'+
+      '<p>Sin una fecha y sin poder invertir ahora, cualquier cosa que te venda la vas a '+
+      'desaprovechar, y no quiero eso. Te dejo en mi lista.</p>'+
+      '<p class="tinta">Cuando tengas una fecha real y puedas moverlo, me escribes y lo retomamos.</p>';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function waLink(texto){
+  if(!CFG.WHATSAPP) return '<b>(WhatsApp pendiente de configurar)</b>';
+  return '<a href="https://wa.me/'+CFG.WHATSAPP+'?text='+encodeURIComponent(texto)+
+    '" target="_blank" rel="noopener" style="color:var(--conac);text-decoration:underline">escríbeme aquí</a>';
+}
+
+/* Calendly incrustado — se carga SOLO en la Ruta A, cuando hace falta */
+function cargarCalendly(){
+  var cont = document.getElementById('cal');
+  cont.innerHTML = '<div class="calendly-inline-widget" data-url="'+CFG.CALENDLY_URL+
+    '" style="min-width:320px;height:680px;"></div>';
+  var s=document.createElement('script');
+  s.src='https://assets.calendly.com/assets/external/widget.js';
+  s.async=true; document.body.appendChild(s);
+}
+
+/* arranque */
+pintarPregunta();
+})();
+</script>
+</body>
+</html>
