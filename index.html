@@ -608,7 +608,7 @@ footer a{color:var(--camello)}
     <form class="formguia" id="formguia" novalidate>
       <input type="text" id="gnombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
       <input type="email" id="gemail" name="email" placeholder="Tu correo" autocomplete="email" inputmode="email" required>
-      <input type="tel" id="gwa" name="whatsapp" placeholder="WhatsApp con indicativo (opcional)" autocomplete="tel" inputmode="tel">
+      <input type="tel" id="gwa" name="whatsapp" placeholder="WhatsApp con indicativo" autocomplete="tel" inputmode="tel" required>
       <button type="submit" class="btn" id="gbtn">Mándame la guía</button>
       <p class="mini" id="gmsg"></p>
       <p class="mini">Te la mando yo por correo. No comparto tus datos con nadie y puedes salirte cuando quieras. <a href="privacidad.html" style="color:var(--tinta);text-decoration:underline">Privacidad</a>.</p>
@@ -869,6 +869,7 @@ pinta(); bucle();
     var email=document.getElementById('gemail').value.trim();
     var wa=document.getElementById('gwa').value.trim();
     if(!nombre){ msg.textContent='Escribe tu nombre.'; return; }
+    if(wa.replace(/[^\d]/g,'').length < 8){ msg.textContent='Escribe tu WhatsApp con indicativo.'; return; }
     if(!reEmail.test(email)){ msg.textContent='Revisa el correo, no parece válido.'; return; }
     btn.disabled=true; msg.textContent='Un momento…';
     fetch(LEADS_ENDPOINT,{

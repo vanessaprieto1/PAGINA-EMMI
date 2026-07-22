@@ -37,9 +37,15 @@ En `index.html`, el formulario ya está hecho y llama a una ruta llamada
 >    PDF adjunto de verdad, NO un enlace de descarga). El 71% de la gente
 >    entra por el navegador interno de Instagram y ahí las descargas de PDF
 >    fallan.
-> 3. Devolver estado 200 si todo fue bien.
+> 3. Mandarme a MÍ (Vanessa) un correo de aviso con los datos del lead
+>    (nombre, correo y WhatsApp), igual que la notificación que tenía antes
+>    cada vez que alguien descargaba la guía.
+> 4. Devolver estado 200 si todo fue bien.
 > Quita los PDF de las URLs públicas de CloudFront: que ya no se puedan
 > bajar sin dejar los datos.
+
+El teléfono (WhatsApp) ahora es **obligatorio** en el formulario de la guía,
+así que siempre te llegará en ese aviso.
 
 ---
 
