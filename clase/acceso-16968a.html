@@ -85,14 +85,6 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
     </div>
   </section>
 
-  <section id="offerwrap" hidden>
-    <div class="offer">
-      <div class="eyebrow" style="color:#FF9A7A">Después de la clase</div>
-      <h2>EMMI Despegue · enero</h2>
-      <p>Cuatro semanas en grupo conmigo, para hacer con tu caso todo lo que viste en la clase. Requisito: tener el título homologado en España.</p>
-      <p style="margin:22px 0 0"><a class="btn" href="https://buy.stripe.com/6oU3cve5L6WyaYD8szbMQ04">Quiero entrar a Despegue →</a></p>
-    </div>
-  </section>
 
   <section class="center">
     <p>Nos vemos en la clase.</p>
@@ -124,7 +116,6 @@ function tick(){const now=Date.now();
  const b=document.querySelectorAll('#cd b');[d,h,m,s].forEach((v,i)=>b[i].textContent=p2(v));
  document.getElementById('livebadge').hidden=!live;
  document.getElementById('replay').hidden=!unlocked||live;
- document.getElementById('offerwrap').hidden=!unlocked;
  if(!unlocked){document.getElementById('title').innerHTML='Tu clase se desbloquea <em>en</em>';
   document.getElementById('when').textContent='Primera clase: '+fmtCO.format(new Date(FIRST))+' (hora Colombia) · en tu hora: '+fmt.format(new Date(FIRST));}
  else if(live){document.getElementById('title').innerHTML='Tu clase está <em>en vivo</em>';document.getElementById('eyebrow').textContent='Empezamos';
