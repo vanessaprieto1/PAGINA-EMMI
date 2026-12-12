@@ -369,8 +369,8 @@ const BUMPS=[
  ['Tu foto de perfil profesional',7.79,'Cómo tiene que ser la foto que acompaña tu CV y tu perfil, con ejemplos.'],
  ['Por qué España',6.99,'Lo que tiene España para un médico latino: sueldos, ciudades y estilo de vida.']
 ];
-// Primera clase: lunes 14-dic-2026 a las 18:00 hora Colombia/Perú (23:00 UTC). Después, cada día a la misma hora hasta el 6-ene.
-const FIRST=Date.UTC(2026,11,14,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5;
+// Primera clase: miércoles 16-dic-2026 a las 18:00 hora Colombia/Perú (23:00 UTC). Después, cada día a la misma hora hasta el 6-ene.
+const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5;
 const $=id=>document.getElementById(id),eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2})+' €',p2=n=>String(n).padStart(2,'0');
 function next(){const now=Date.now();let t=Math.max(FIRST,FIRST+Math.ceil((now-FIRST)/DAY)*DAY);return t>LAST?null:t}
 const fmt=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long'});
