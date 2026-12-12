@@ -41,6 +41,9 @@ section{padding:40px 0}
 @media (max-width:560px){.book{grid-template-columns:60px 1fr}.cover{width:60px;height:80px}.price{grid-column:1/-1;text-align:left;display:flex;align-items:center;justify-content:space-between}.price a{margin:0}}
 .offer{background:var(--navy);color:#fff;border-radius:16px;padding:34px 30px;text-align:center}
 .offer h2{color:#fff}.offer p{color:#D8DAEA}
+.zoombox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px;text-align:center;margin:20px 0}.zoombox p{margin:0 0 14px;font-size:18px}.zoombox .tiny{font-family:var(--mont);font-size:13px;color:var(--soft);margin:14px 0 0}
+.btn.big{font-size:20px;padding:18px 30px}
+.cf{display:flex;gap:10px;flex-wrap:wrap}.cf input{flex:1;min-width:220px;font:inherit;font-size:17px;padding:13px;border:1px solid #cfd3da;border-radius:8px}
 .sig{font-family:"Brush Script MT",cursive;font-size:36px;color:var(--navy)}
 footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:center;padding:40px 20px 50px}
 </style>
@@ -58,16 +61,41 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 <main class="w">
   <div id="sala">
     <div class="center" id="livebadge" hidden><span class="live">● EN VIVO AHORA</span></div>
-    <div class="vsl" id="video">Tu clase aparece aquí en el momento en que se desbloquea.</div>
-    <p class="when" id="replay" hidden>¿Te la perdiste? La repetición queda aquí para siempre. Vuelve a este enlace cuando quieras.</p>
+    <div class="zoombox" id="zoombox">
+      <p id="zoomtxt">El botón para entrar a la clase se activa 15 minutos antes de empezar.</p>
+      <a class="btn big" id="zoombtn" href="#" target="_blank" rel="noopener" hidden>Entrar a la clase en Zoom →</a>
+      <p class="tiny">Se abre Zoom. Si no lo tienes instalado, puedes entrar desde el navegador. Usa el mismo nombre con el que te registraste.</p>
+    </div>
+    <div class="vsl" id="video" hidden></div>
   </div>
+
+  <section id="confirm" hidden>
+    <div class="card">
+      <h2 style="font-size:24px">Confirma tu correo</h2>
+      <p style="font-size:17px;color:var(--soft)">Así te llega el recordatorio una hora antes de la clase y el botón para entrar.</p>
+      <form id="cf" class="cf"><input id="cfe" type="email" autocomplete="email" placeholder="tu@correo.com" required><button class="btn" type="submit">Confirmar</button></form>
+      <p id="cfok" style="color:#1d7a3a;font-size:16px;margin:10px 0 0" hidden>Listo. Revisa también promociones y spam.</p>
+    </div>
+  </section>
+
+  <section id="curso" hidden>
+    <div class="offer">
+      <div class="eyebrow" style="color:#FFB49F">Solo para quien ya tiene su entrada</div>
+      <h2>El curso completo, para avanzar a tu ritmo</h2>
+      <p>La clase te da el mapa. El curso te lleva paso a paso: tu CV para España, tu carta, a quién escribir y qué decirle, y cómo prepararte para la entrevista. Son las lecciones que grabé para mis alumnos, en video, para ver desde el celular.</p>
+      <p style="font-size:16px">Entras en el momento en que pagas y es tuyo para siempre.</p>
+      <p><a class="btn" id="cursobtn" href="#">Quiero el curso completo · <span id="cursoprecio">97 €</span> →</a></p>
+      <p style="font-size:14px">Acceso personal. Por favor, no lo compartas.</p>
+    </div>
+  </section>
 
   <section>
     <h2>Lo que pasa ahora</h2>
     <div class="card steps">
-      <p><b>1.</b> Guarda este enlace. También te llega por correo con tu factura: búscalo como "Tu acceso a la clase" y revisa promociones y spam.</p>
-      <p><b>2.</b> Entra unos minutos antes. La clase dura unas 2 horas: ten agua, papel y algo para escribir.</p>
-      <p><b>3.</b> Mientras tanto, abre el tablero de la clase. Ahí está la calculadora y tu diagnóstico.</p>
+      <p><b>1.</b> Guarda este enlace: es tu acceso. También te llega por correo con tu factura, como "Tu acceso a la clase". Revisa promociones y spam.</p>
+      <p><b>2.</b> El día de la clase vuelve aquí. 15 minutos antes se activa el botón para entrar a Zoom. Una hora antes te mando un recordatorio al correo.</p>
+      <p><b>3.</b> La clase dura unas 2 horas y hay chat: ten agua, papel y tus preguntas.</p>
+      <p><b>4.</b> Mientras tanto, abre el tablero de la clase. Ahí está la calculadora y tu diagnóstico.</p>
       <p style="margin:18px 0 0"><a class="btn ghost" href="tablero-16968a.html">Abrir el tablero de la clase →</a></p>
     </div>
   </section>
@@ -95,36 +123,57 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 <footer>© <span id="y">2026</span> EMMI LATAM LLC · Los resultados dependen de cada persona y no se garantiza la obtención de un contrato</footer>
 
 <script>
-// Grabación de la clase (enlace de inserción de YouTube oculto o Vimeo). Vacío = todavía no subida.
-const CLASS_URL='';
-// Primera clase: miércoles 16-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora.
-const FIRST=Date.UTC(2026,11,16,23,0), DAY=864e5, LIVE=150*60e3;
-const p2=n=>String(n).padStart(2,'0');
+// ENLACE DE ZOOM de la clase diaria (webinar recurrente con Simulive). Vacío = todavía no creado.
+const ZOOM_URL='';
+// Repetición (opcional): enlace de inserción de YouTube oculto o Vimeo. Vacío = no se muestra.
+const REPLAY_URL='';
+// Curso completo (upsell). Vacío = la oferta no se muestra.
+const CURSO_PAY_URL='';
+// MailerLite: marca a esta persona como compradora (grupo Clase PNP · Compradores).
+const ML_BUY='https://assets.mailerlite.com/jsonp/2722398/forms/206670946273068196/subscribe';
+// Primera clase: miércoles 16-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora hasta el 6-ene.
+const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, LIVE=150*60e3, EARLY=15*60e3;
+const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');
 const fmt=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const fmtCO=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'});
-let shown=null;
-function setVideo(on){if(shown===on)return;shown=on;const v=document.getElementById('video');
- if(on&&CLASS_URL){v.innerHTML='<iframe src="'+CLASS_URL+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'}
- else if(on){v.textContent='Tu clase empieza en unos segundos. Si no aparece, recarga la página.'}
- else{v.textContent='Tu clase aparece aquí en el momento en que se desbloquea.'}}
-function tick(){const now=Date.now();
- const unlocked=now>=FIRST;
- let last=unlocked?FIRST+Math.floor((now-FIRST)/DAY)*DAY:null;
- const live=unlocked&&now-last<LIVE;
- const next=unlocked?last+DAY:FIRST;
- let s=Math.max(0,Math.floor((next-now)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
- const b=document.querySelectorAll('#cd b');[d,h,m,s].forEach((v,i)=>b[i].textContent=p2(v));
- document.getElementById('livebadge').hidden=!live;
- document.getElementById('replay').hidden=!unlocked||live;
- if(!unlocked){document.getElementById('title').innerHTML='Tu clase se desbloquea <em>en</em>';
-  document.getElementById('when').textContent='Primera clase: '+fmtCO.format(new Date(FIRST))+' (hora Colombia) · en tu hora: '+fmt.format(new Date(FIRST));}
- else if(live){document.getElementById('title').innerHTML='Tu clase está <em>en vivo</em>';document.getElementById('eyebrow').textContent='Empezamos';
-  document.getElementById('cd').hidden=true;document.getElementById('when').textContent='Siguiente clase: '+fmt.format(new Date(next))+' (tu hora)';}
- else{document.getElementById('cd').hidden=false;document.getElementById('title').innerHTML='Siguiente clase <em>en</em>';
-  document.getElementById('when').textContent=fmt.format(new Date(next))+' (tu hora) · todos los días a las 18:00 hora Colombia';}
- setVideo(unlocked);}
+function slot(now){ // devuelve {start, live, next}
+ if(now<FIRST) return {start:null,live:false,next:FIRST};
+ const start=FIRST+Math.floor((now-FIRST)/DAY)*DAY;
+ const live=now-start<LIVE&&start<=LAST;
+ const nx=start+DAY;return {start,live,next:nx>LAST?null:nx};
+}
+function tick(){const now=Date.now(),s0=slot(now);
+ const target=s0.live?null:s0.next;
+ const soon=target&&target-now<=EARLY;
+ const canJoin=(s0.live||soon)&&ZOOM_URL;
+ $('livebadge').hidden=!s0.live;
+ $('zoombtn').hidden=!canJoin;if(canJoin)$('zoombtn').href=ZOOM_URL;
+ if(s0.live){$('title').innerHTML='Tu clase está <em>en vivo</em>';$('eyebrow').textContent='Empezamos';$('cd').hidden=true;
+  $('zoomtxt').textContent=ZOOM_URL?'Estamos en vivo. Entra ya:':'Estamos en vivo. El enlace de Zoom te llegó por correo.';
+  $('when').textContent=s0.next?'Si hoy no puedes, se repite: '+fmt.format(new Date(s0.next))+' (tu hora)':'';}
+ else if(target){$('cd').hidden=false;
+  let s=Math.max(0,Math.floor((target-now)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  document.querySelectorAll('#cd b').forEach((b,i)=>b.textContent=p2([d,h,m,s][i]));
+  $('title').innerHTML=(now<FIRST?'Tu clase se desbloquea':'Siguiente clase')+' <em>en</em>';
+  $('when').textContent=(now<FIRST?'Primera clase: ':'')+fmtCO.format(new Date(target))+' (hora Colombia) · en tu hora: '+fmt.format(new Date(target))+(now<FIRST?'':' · se repite todos los días a las 18:00 hora Colombia');
+  $('zoomtxt').textContent=soon?(ZOOM_URL?'Ya puedes entrar. Empezamos en unos minutos:':'Empezamos en unos minutos. El enlace de Zoom te llegó por correo.'):'El botón para entrar a la clase se activa 15 minutos antes de empezar.';}
+ else{$('cd').hidden=true;$('title').innerHTML='La clase <em>terminó</em>';$('when').textContent='Las clases de esta tanda ya terminaron.';$('zoomtxt').textContent='Gracias por estar.';}
+ if(REPLAY_URL&&now>=FIRST&&!s0.live&&$('video').hidden){$('video').hidden=false;$('video').innerHTML='<iframe src="'+REPLAY_URL+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'}
+}
 tick();setInterval(tick,1000);
-document.getElementById('y').textContent=new Date().getFullYear();
+$('y').textContent=new Date().getFullYear();
+// Curso
+if(CURSO_PAY_URL){$('curso').hidden=false;$('cursobtn').href=CURSO_PAY_URL}
+// Marcar compra en MailerLite (una sola vez por navegador)
+function markBuyer(email,name){const fd=new FormData();fd.append('fields[email]',email);if(name)fd.append('fields[name]',name);fd.append('ml-submit','1');fd.append('anticsrf','true');
+ return fetch(ML_BUY,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_buyer',email)}catch(e){}}).catch(()=>{})}
+let reg={};try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}')}catch(e){}
+let done=null;try{done=localStorage.getItem('emmi_buyer')}catch(e){}
+const paid=new URLSearchParams(location.search).has('session_id');
+if(paid&&reg.email&&done!==reg.email){markBuyer(reg.email,reg.name)}
+else if(!reg.email&&!done){$('confirm').hidden=false}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const em=$('cfe').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return $('cfe').focus();
+ markBuyer(em).then(()=>{$('cf').hidden=true;$('cfok').hidden=false})});
 </script>
 </body>
 </html>
