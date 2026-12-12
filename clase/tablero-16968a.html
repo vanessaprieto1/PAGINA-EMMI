@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de la clase · Personas, no portales</title>
+<style>
+:root{--acc:rgb(244,89,31);--btn:rgb(255,98,64);--ink:#111;--soft:#5c5852;--bone:rgb(247,246,243);--line:rgb(230,226,218)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.6}
+.w{max-width:854px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 18px;text-align:center}
+.kicker{font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--btn);font-weight:600}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-1px;margin:10px 0 8px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--soft);font-size:17px;max-width:620px;margin:0 auto}
+nav{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav button{font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;cursor:pointer;color:var(--ink)}
+nav button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{display:none;padding:28px 0 60px}section.on{display:block}
+h2{font-size:28px;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--soft);margin-bottom:22px;font-size:16px}
+.card{background:var(--bone);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:0;margin:0 0 16px}
+.card>button{all:unset;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:20px 22px;cursor:pointer;font-weight:700;font-size:20px;line-height:1.3}
+.card>button:focus-visible{outline:2px solid var(--btn);outline-offset:-2px}
+.card>button::after{content:"+";font-family:Arial,sans-serif;color:var(--acc);font-size:24px;flex:none}
+.card.open>button::after{content:"–"}
+.body{display:none;padding:0 22px 22px}.card.open .body{display:block}
+.row{margin:12px 0}.row b{display:block;font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.q{list-style:none}.q li{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.q input{width:22px;height:22px;accent-color:var(--acc);margin-top:4px;flex:none}
+.score{font-family:-apple-system,"Segoe UI",Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-size:16px}
+.score strong{font-size:22px;color:var(--acc)}
+.chain{display:grid;gap:12px;counter-reset:c}
+.chain div{background:var(--bone);border:1px solid var(--line);padding:16px 18px 16px 56px;position:relative}
+.chain div::before{counter-increment:c;content:counter(c);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-family:Arial,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.big{font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-1px;text-align:center;margin:26px 0;color:var(--acc)}
+.calc{border:2px solid var(--ink);border-radius:16px;padding:20px;font-family:-apple-system,"Segoe UI",Arial,sans-serif}
+.calc label{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.calc input{width:100%;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}.res div{background:var(--bone);border-radius:12px;padding:14px;text-align:center}
+.res b{display:block;font-size:clamp(22px,6vw,30px);color:var(--acc)}.res small{color:var(--soft);font-size:13px}
+@media (max-width:520px){.res{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.cta{display:block;width:fit-content;max-width:100%;margin:22px auto 0;text-align:center;color:#fff;font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:20px;padding:16px 34px;border-radius:12px;text-decoration:none;background:rgb(255,98,64);background-image:linear-gradient(rgb(255,122,92),rgb(255,98,64) 55%,rgb(240,82,47));box-shadow:rgb(201,63,34) 0 6px 0,rgba(0,0,0,.18) 0 12px 22px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="kicker">Tablero de la clase</div>
+  <h1>Personas, <em>no portales</em></h1>
+  <p class="lead">Todo lo de la clase, en tarjetas. Vuelve a la parte que necesites mientras cambias tu búsqueda, a tu ritmo.</p>
+</header>
+
+<nav aria-label="Partes del tablero"><div class="w" role="tablist">
+  <button role="tab" aria-selected="true" data-t="idea">1 · La idea</button>
+  <button role="tab" aria-selected="false" data-t="fallas">2 · Las 5 fallas</button>
+  <button role="tab" aria-selected="false" data-t="diag">3 · Tu diagnóstico</button>
+  <button role="tab" aria-selected="false" data-t="calc">4 · Lo que cuesta</button>
+  <button role="tab" aria-selected="false" data-t="sigue">5 · Lo que sigue</button>
+</div></nav>
+
+<main class="w">
+<section id="idea" class="on">
+  <h2>La idea de toda la clase</h2>
+  <p class="sub">Si te quedas con una sola cosa, que sea esta.</p>
+  <p class="big">Personas, no portales.</p>
+  <p>En España a un médico no lo contrata un portal, ni un algoritmo, ni un formulario de «trabaja con nosotros». Lo contrata una persona con nombre, con prisa y con un problema que resolver: le falta un médico.</p>
+  <h2 style="margin-top:30px;font-size:22px">La cadena</h2>
+  <p class="sub">Tres pasos, en este orden.</p>
+  <div class="chain">
+    <div><b>En España te contrata una persona.</b> No un portal. Un portal recibe tu CV y lo pone en una pila.</div>
+    <div><b>Lo que cambia tu búsqueda es llegar a esa persona antes que tu CV.</b> Que cuando lo abra, ya sepa quién eres.</div>
+    <div><b>Eso tiene un orden, un momento y unas reglas.</b> En la clase viste el qué, el por qué y el cuándo. El cómo, paso a paso, se trabaja en EMMI Despegue.</div>
+  </div>
+  <h2 style="margin-top:30px;font-size:22px">El culpable: la cabeza de trámite</h2>
+  <p>Es la parte de ti que sabe hacer papeles. La que homologó el título. Te trajo hasta aquí, pero ahora te dice «mándalo por el conducto regular» y «espera a que te llamen». Buscar trabajo en España no es un trámite. Es una conversación.</p>
+</section>
+
+<section id="fallas">
+  <h2>Las 5 fallas</h2>
+  <p class="sub">Cada una con lo mismo: qué es, por qué pasa y cuándo se arregla. Toca una para abrirla.</p>
+  <div id="fallasList"></div>
+</section>
+
+<section id="diag">
+  <h2>Tu diagnóstico</h2>
+  <p class="sub">Marca lo que es verdad para ti hoy. Nadie lo ve: se queda en este navegador.</p>
+  <ul class="q" id="diagList"></ul>
+  <div class="score" id="score">Marca las que te pasan.</div>
+  <p class="note">Esto no es un examen. Sirve para saber por dónde empezar.</p>
+</section>
+
+<section id="calc">
+  <h2>Lo que te cuesta seguir igual</h2>
+  <p class="sub">Pon tus cifras. Es tu cuenta, no una promesa de sueldo.</p>
+  <div class="calc">
+    <label for="sueldo">El sueldo que buscas en España (€ al mes)</label>
+    <input id="sueldo" type="number" inputmode="numeric" min="0" step="100" value="2500">
+    <label for="meses">Meses que llevas buscando</label>
+    <input id="meses" type="number" inputmode="numeric" min="0" step="1" value="6">
+    <div class="res"><div><b id="r1">—</b><small>lo que ya no ganaste</small></div><div><b id="r2">—</b><small>lo que cuesta cada mes más</small></div></div>
+  </div>
+  <p style="margin-top:20px">Un mes sin respuesta es un tropiezo. <b>Seis meses es un patrón.</b> <span style="color:var(--acc)">Un año es una decisión que alguien tomó por ti.</span></p>
+</section>
+
+<section id="sigue">
+  <h2>Lo que sigue</h2>
+  <p class="sub">Tienes dos caminos. Los dos valen.</p>
+  <div class="card open"><button aria-expanded="true">Camino 1 · Lo haces por tu cuenta</button><div class="body">
+    <p>Tomas lo de la clase y empiezas hoy: deja de medir tu búsqueda por los CV que mandas y empieza a medirla por las personas que te contestan. Usa este tablero para revisar las cinco fallas cada semana.</p></div></div>
+  <div class="card open"><button aria-expanded="true">Camino 2 · Lo haces conmigo en EMMI Despegue</button><div class="body">
+    <div class="row"><b>Qué es</b>Cuatro semanas, en grupo, conmigo. Una sesión en directo cada semana, el curso grabado y la app de EMMI con Coquito, tu asistente personal, durante 30 días.</div>
+    <div class="row"><b>Semana a semana</b>1 · Tu CV y tu mapa. 2 · A quién le escribes y qué le dices. 3 · La entrevista. 4 · La negociación y lo que viene después del sí.</div>
+    <div class="row"><b>Fechas</b>La cohorte de enero empieza el 7 de enero de 2027.</div>
+    <div class="row"><b>Inversión</b>997 €, en un solo pago.</div>
+    <a class="cta" id="despegue" href="https://buy.stripe.com/6oU3cve5L6WyaYD8szbMQ04" target="_blank" rel="noopener">Quiero entrar a Despegue →</a>
+  </div></div>
+</section>
+</main>
+<footer class="w">© 2027 EMMI LATAM LLC · Los resultados dependen de cada persona y no se garantiza la obtención de un contrato.</footer>
+
+<script>
+const FALLAS=[
+ ['1 · La trampa del portal','Pasar casi todo tu tiempo en el canal por el que menos médicos entran. Mandas CV, te llegan correos automáticos, todo parece en marcha, y casi nadie te llama.','Mandar se siente productivo. Pero cada CV es uno más en una pila que nadie termina de leer. Cuanto más mandas, más invisible te vuelves.','Hoy. El día que dejas de medir tu búsqueda por cuántos CV mandaste y la empiezas a medir por cuántas personas te contestaron.'],
+ ['2 · El CV pensado para otro país','Tu CV está bien hecho para tu país. En España no se lee igual.','Quien lo abre busca otras cosas, en otro orden, y decide en segundos si sigue leyendo. No es un problema de diseño: es un problema de idioma, aunque los dos hablemos español.','Antes del próximo envío. Cada CV que sale como está es una oportunidad que se gasta.'],
+ ['3 · La puerta equivocada','Escribir a recursos humanos, a correos genéricos y a formularios de «trabaja con nosotros».','Parece lo correcto y lo formal. Pero el mensaje llega al sitio donde nadie decide. Por eso «nadie me contesta»: te contesta, como mucho, alguien que no puede contratarte.','En cuanto sepas a qué persona le duele que le falte un médico. Esa persona existe en cada centro y tiene nombre.'],
+ ['4 · Esperar a estar en España para empezar','Creer que hay que estar aquí para moverse. Esperar a tener el tiquete, el apartamento, todo listo.','Desde tu país sientes que nadie te va a tomar en serio. Entonces llegas con la cuenta regresiva en marcha, y cuando buscas con prisa aceptas lo primero.','Mucho antes de lo que crees. Con el título homologado, el mejor momento para empezar es ya, desde donde estés.'],
+ ['5 · Leer el silencio como un «no»','Rendirte después del primer silencio.','Porque duele. Pero en España un silencio casi nunca es un no. Casi siempre es «no lo vi», «ahora no» o «se me pasó».','Justo cuando te dan ganas de rendirte. Quien entiende el silencio sigue, con calma y sin rogar.']
+];
+const DIAG=[
+ 'Mido mi búsqueda por los CV que mando.',
+ 'Paso la mayor parte de mi tiempo en portales.',
+ 'Mi CV es casi el mismo que usaba en mi país.',
+ 'Escribo sobre todo a recursos humanos o a correos tipo info@.',
+ 'Relleno formularios de «trabaja con nosotros».',
+ 'Estoy esperando a estar en España para empezar en serio.',
+ 'Cuando alguien no me contesta, no vuelvo a escribirle.',
+ 'Llevo más de tres meses buscando sin una entrevista.'
+];
+const tabs=document.querySelectorAll('nav button');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));window.scrollTo({top:0})}));
+const fl=document.getElementById('fallasList');
+FALLAS.forEach(([t,q,p,c],i)=>{const d=document.createElement('div');d.className='card'+(i===0?' open':'');d.innerHTML=`<button aria-expanded="${i===0}">${t}</button><div class="body"><div class="row"><b>Qué es</b>${q}</div><div class="row"><b>Por qué pasa</b>${p}</div><div class="row"><b>Cuándo se arregla</b>${c}</div></div>`;fl.appendChild(d)});
+document.addEventListener('click',e=>{const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'))});
+let saved={};try{saved=JSON.parse(localStorage.getItem('emmi_diag')||'{}')}catch(e){}
+const dl=document.getElementById('diagList');
+DIAG.forEach((t,i)=>{const li=document.createElement('li');li.innerHTML=`<input type="checkbox" id="d${i}" ${saved[i]?'checked':''}><label for="d${i}">${t}</label>`;dl.appendChild(li)});
+function score(){const n=[...dl.querySelectorAll('input')].filter(x=>x.checked).length;const s={};dl.querySelectorAll('input').forEach((x,i)=>{if(x.checked)s[i]=1});try{localStorage.setItem('emmi_diag',JSON.stringify(s))}catch(e){}
+ document.getElementById('score').innerHTML=n===0?'Marca las que te pasan.':`<strong>${n} de ${DIAG.length}</strong> · ${n<=2?'Vas bien encaminado o encaminada. Revisa las que marcaste.':n<=5?'Hay varias fallas a la vez. Empieza por la primera que marcaste.':'Casi todo tu tiempo se va en el camino de siempre. Es el momento de cambiarlo.'}`}
+dl.addEventListener('change',score);score();
+const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function calc(){const s=+document.getElementById('sueldo').value||0,m=+document.getElementById('meses').value||0;document.getElementById('r1').textContent=eur(s*m);document.getElementById('r2').textContent=eur(s)}
+['sueldo','meses'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+try{const h=(location.hash||'').slice(1);const b=[...tabs].find(x=>x.dataset.t===h);if(b)b.click()}catch(e){}
+</script>
+</body>
+</html>
